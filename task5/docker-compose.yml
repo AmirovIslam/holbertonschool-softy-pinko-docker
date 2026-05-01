@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  back-end:
+    image: softy-pinko-back-end:task5
+    build:
+      context: ./back-end
+      dockerfile: Dockerfile
+    # ports hissəsini sildik ki, kənardan birbaşa girmək olmasın
+
+  front-end:
+    image: softy-pinko-front-end:task5
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+    # ports hissəsini sildik ki, kənardan birbaşa girmək olmasın
+
+  proxy:
+    image: softy-pinko-proxy:task5
+    build:
+      context: ./proxy
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"  # Yalnız proxy server xaricə açıqdır
+    depends_on:
+      - back-end
+      - front-end
